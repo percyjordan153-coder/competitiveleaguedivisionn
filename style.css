@@ -286,3 +286,34 @@ nav a:hover {
   transform: translateY(-5px);
   border-color: #8b5cf6;
 }
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 18px;
+    padding: 20px;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  nav a {
+    font-size: 13px;
+  }
+
+  .hero {
+    padding: 80px 20px;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 9vw, 55px);
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}
