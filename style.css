@@ -1,0 +1,271 @@
+
+:root {
+  --background: #090710;
+  --surface: #100d19;
+  --purple: #a66bff;
+  --purple-light: #c49aff;
+  --text: #f7f3ff;
+  --muted: #9b93a9;
+  --border: rgba(174, 128, 255, 0.15);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.navbar {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8%;
+  border-bottom: 1px solid var(--border);
+  background: rgba(9, 7, 16, 0.85);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(18px);
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.logo span {
+  color: var(--purple);
+}
+
+nav {
+  display: flex;
+  gap: 32px;
+}
+
+nav a {
+  color: var(--muted);
+  font-size: 13px;
+  transition: 0.25s;
+}
+
+nav a:hover {
+  color: white;
+}
+
+.nav-button, .primary {
+  background: linear-gradient(120deg, #8c4de0, #b47aff);
+  color: white;
+  padding: 12px 19px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-block;
+  transition: 0.25s;
+}
+
+.nav-button:hover, .primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(166, 107, 255, 0.3);
+}
+
+.hero {
+  min-height: 620px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 100px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-glow {
+  position: absolute;
+  width: 650px;
+  height: 350px;
+  background: #7534b8;
+  opacity: 0.15;
+  filter: blur(130px);
+  border-radius: 50%;
+  top: 150px;
+  z-index: -1;
+}
+
+.eyebrow, .section-label {
+  color: var(--purple-light);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.eyebrow {
+  border: 1px solid var(--border);
+  padding: 9px 15px;
+  border-radius: 30px;
+  margin-bottom: 30px;
+  background: rgba(166, 107, 255, 0.07);
+}
+
+.eyebrow span {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #a66bff;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.hero h1 {
+  font-size: clamp(43px, 7vw, 82px);
+  line-height: 1.08;
+  letter-spacing: -4px;
+  font-weight: 800;
+}
+
+.hero h1 span {
+  background: linear-gradient(90deg, #a66bff, #e0c5ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero > p {
+  color: var(--muted);
+  max-width: 570px;
+  margin: 25px 0 30px;
+  font-size: 15px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 13px;
+}
+
+.secondary {
+  border: 1px solid var(--border);
+  padding: 11px 19px;
+  border-radius: 9px;
+  font-size: 13px;
+  transition: 0.25s;
+}
+
+.secondary:hover {
+  background: var(--surface);
+}
+
+.section {
+  padding: 90px 10%;
+  border-top: 1px solid rgba(255,255,255,0.04);
+}
+
+.section h2 {
+  font-size: 35px;
+  letter-spacing: -1.5px;
+  margin: 12px 0;
+}
+
+.muted {
+  color: var(--muted);
+  max-width: 650px;
+  margin-bottom: 30px;
+  font-size: 14px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 35px;
+}
+
+.card {
+  background: linear-gradient(145deg, #141020, #0d0a14);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 27px;
+  transition: 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #9661dc;
+  background: #181126;
+}
+
+.card span {
+  color: var(--purple-light);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.card h3 {
+  font-size: 19px;
+  margin: 13px 0 8px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.card b {
+  font-size: 12px;
+  color: var(--purple-light);
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 40px 8%;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+footer .logo {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: white;
+}
+
+@media (max-width: 750px) {
+  .navbar {
+    padding: 0 5%;
+  }
+
+  nav {
+    display: none;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+
+  .section {
+    padding: 65px 6%;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
