@@ -269,3 +269,20 @@ footer .logo {
     grid-template-columns: 1fr;
   }
 }
+nav a {
+  transition: color 0.25s ease, opacity 0.25s ease;
+}
+
+nav a:hover {
+  color: #a78bfa;
+  opacity: 1;
+}
+
+.card {
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #8b5cf6;
+}
