@@ -1,5 +1,5 @@
 
-const ITERATIONS = 310000;
+const ITERATIONS = 100000;
 const encoder = new TextEncoder();
 
 function toBase64(bytes) {
