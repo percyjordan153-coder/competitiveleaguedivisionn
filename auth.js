@@ -1,3 +1,4 @@
+
 const ITERATIONS = 310000;
 
 function toBase64(bytes) {
@@ -9,24 +10,28 @@ function fromBase64(value) {
 }
 
 async function derive(password, salt) {
+  const encoder = new TextEncoder();
+
   const key = await crypto.subtle.importKey(
     "raw",
-    new TextEncoder().encode(password),
-    "PBKDF2",
+    encoder.encode(password),
+    { name: "PBKDF2" },
     false,
     ["deriveBits"]
   );
 
-  return crypto.subtle.deriveBits(
+  const result = await crypto.subtle.deriveBits(
     {
       name: "PBKDF2",
-      salt,
+      salt: new Uint8Array(salt),
       iterations: ITERATIONS,
       hash: "SHA-256"
     },
     key,
     256
   );
+
+  return new Uint8Array(result);
 }
 
 export async function hashPassword(password) {
@@ -37,25 +42,34 @@ export async function hashPassword(password) {
 }
 
 export async function verifyPassword(password, stored) {
-  const [algorithm, iterations, salt, expected] = stored.split("$");
+  try {
+    const [algorithm, iterations, salt, expected] = stored.split("$");
 
-  if (algorithm !== "pbkdf2" || Number(iterations) !== ITERATIONS) {
+    if (
+      algorithm !== "pbkdf2" ||
+      Number(iterations) !== ITERATIONS ||
+      !salt ||
+      !expected
+    ) {
+      return false;
+    }
+
+    const actual = await derive(password, fromBase64(salt));
+    const target = fromBase64(expected);
+
+    if (actual.length !== target.length) {
+      return false;
+    }
+
+    let difference = 0;
+
+    for (let i = 0; i < actual.length; i++) {
+      difference |= actual[i] ^ target[i];
+    }
+
+    return difference === 0;
+
+  } catch {
     return false;
   }
-
-  const actual = new Uint8Array(
-    await derive(password, fromBase64(salt))
-  );
-
-  const target = fromBase64(expected);
-
-  if (actual.length !== target.length) return false;
-
-  let difference = 0;
-
-  for (let i = 0; i < actual.length; i++) {
-    difference |= actual[i] ^ target[i];
-  }
-
-  return difference === 0;
 }
