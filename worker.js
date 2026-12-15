@@ -3,6 +3,7 @@ import { hashPassword, verifyPassword } from "./auth.js";
 
 function createToken() {
   const bytes = crypto.getRandomValues(new Uint8Array(32));
+
   return btoa(String.fromCharCode(...bytes))
     .replace(/\+/g, "-")
     .replace(/\//g, "_")
@@ -24,6 +25,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    // DATABASE CONNECTION TEST
     if (url.pathname === "/api/test") {
       return Response.json({
         success: true,
@@ -34,6 +36,10 @@ export default {
     // ACCOUNT REGISTRATION
     if (url.pathname === "/api/register" && request.method === "POST") {
       try {
+        if (!env.DB) {
+          throw new Error("Database binding is missing.");
+        }
+
         const { username, password } = await request.json();
 
         if (
@@ -70,8 +76,10 @@ export default {
         }, { status: 201 });
 
       } catch (error) {
+        console.error("REGISTRATION ERROR:", error);
+
         return Response.json({
-          error: "Registration failed."
+          error: "Registration failed. Please try again."
         }, { status: 500 });
       }
     }
@@ -79,6 +87,10 @@ export default {
     // ACCOUNT LOGIN
     if (url.pathname === "/api/login" && request.method === "POST") {
       try {
+        if (!env.DB) {
+          throw new Error("Database binding is missing.");
+        }
+
         const { username, password } = await request.json();
 
         if (
@@ -139,12 +151,15 @@ export default {
         });
 
       } catch (error) {
+        console.error("LOGIN ERROR:", error);
+
         return Response.json({
           error: "Login failed. Please try again."
         }, { status: 500 });
       }
     }
 
+    // SERVE WEBSITE PAGES
     return env.ASSETS.fetch(request);
   }
 };
