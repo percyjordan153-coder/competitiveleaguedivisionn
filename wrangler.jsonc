@@ -1,3 +1,4 @@
+
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "cld-website",
@@ -14,12 +15,4 @@
       "database_id": "dafe2381-3fa6-4b4d-8f31-8e00fdab8107"
     }
   ]
-}
-{
-  "observability": {
-    "logs": {
-      "enabled": true,
-      "invocation_logs": true
-    }
-  }
 }
