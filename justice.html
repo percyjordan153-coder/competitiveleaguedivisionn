@@ -2,145 +2,546 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Justice Department | CLD</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLD | Justice Department</title>
+<link rel="stylesheet" href="style.css">
 
-<header class="navbar">
-  <a class="logo" href="index.html">CLD<span>.</span></a>
-  <nav>
-  <a href="index.html">Home</a>
-  <a href="organization.html">Organization</a>
-  <a href="competition.html">Competition</a>
-  <a href="rankings.html">Rankings</a>
-  <a href="justice.html">Justice Department</a>
-  <a href="support.html">Support</a>
-</nav>
-</nav>
-  </nav>
-  <a class="nav-button" href="#staff">Staff Portal ↗</a>
+<style>
+:root {
+  --jd-bg: #090710;
+  --jd-sidebar: #100d19;
+  --jd-panel: #15111f;
+  --jd-panel2: #1b1628;
+  --jd-border: rgba(255,255,255,.08);
+  --jd-purple: #a477f5;
+  --jd-muted: #9b91aa;
+}
+
+body {
+  margin: 0;
+  background: var(--jd-bg);
+  color: #f5f1fc;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+.jd-app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.jd-topbar {
+  height: 64px;
+  background: #100b18;
+  border-bottom: 1px solid var(--jd-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  gap: 20px;
+}
+
+.jd-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.jd-brand-mark {
+  background: var(--jd-purple);
+  color: #100b18;
+  border-radius: 9px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+}
+
+.jd-search {
+  max-width: 430px;
+  width: 100%;
+  background: #1b1525;
+  border: 1px solid var(--jd-border);
+  padding: 11px 14px;
+  border-radius: 9px;
+  color: white;
+  outline: none;
+}
+
+.jd-search:focus {
+  border-color: var(--jd-purple);
+}
+
+.jd-layout {
+  display: flex;
+  flex: 1;
+  min-height: calc(100vh - 65px);
+}
+
+.jd-sidebar {
+  width: 255px;
+  flex-shrink: 0;
+  background: var(--jd-sidebar);
+  border-right: 1px solid var(--jd-border);
+  padding: 18px 12px;
+}
+
+.jd-server {
+  padding: 10px 12px 20px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--jd-border);
+  margin-bottom: 17px;
+}
+
+.jd-group {
+  margin-bottom: 22px;
+}
+
+.jd-group-title {
+  color: var(--jd-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  padding: 0 12px;
+  margin-bottom: 8px;
+}
+
+.jd-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.jd-nav button {
+  background: transparent;
+  border: 0;
+  color: #b8afc5;
+  padding: 11px 12px;
+  border-radius: 7px;
+  text-align: left;
+  font-size: 13px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.jd-nav button:hover {
+  background: #211a30;
+  color: white;
+}
+
+.jd-nav button.active {
+  background: rgba(164,119,245,.17);
+  color: #c8aaff;
+  font-weight: 700;
+}
+
+.jd-main {
+  flex: 1;
+  min-width: 0;
+  padding: 30px;
+  max-width: 1500px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.jd-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.jd-heading h1 {
+  font-size: 26px;
+  margin: 0 0 7px;
+}
+
+.jd-heading p {
+  margin: 0;
+  color: var(--jd-muted);
+  font-size: 13px;
+}
+
+.jd-button {
+  border: 0;
+  background: var(--jd-purple);
+  color: #100b18;
+  padding: 11px 17px;
+  border-radius: 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.jd-button:hover {
+  filter: brightness(1.12);
+}
+
+.jd-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.jd-filter {
+  background: var(--jd-panel);
+  border: 1px solid var(--jd-border);
+  color: #d7cce7;
+  padding: 10px 14px;
+  border-radius: 9px;
+}
+
+.jd-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.jd-card {
+  background: var(--jd-panel);
+  border: 1px solid var(--jd-border);
+  border-radius: 12px;
+  padding: 19px;
+  transition: .2s;
+}
+
+.jd-card:hover {
+  border-color: rgba(164,119,245,.35);
+}
+
+.jd-card h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.jd-card p {
+  color: var(--jd-muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.jd-meta {
+  color: #8f849f;
+  font-size: 11px;
+  margin-top: 13px;
+}
+
+.jd-empty {
+  background: var(--jd-panel);
+  border: 1px dashed rgba(255,255,255,.13);
+  border-radius: 12px;
+  padding: 55px 20px;
+  text-align: center;
+}
+
+.jd-empty h3 {
+  margin: 0 0 9px;
+}
+
+.jd-empty p {
+  color: var(--jd-muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.jd-view {
+  display: none;
+}
+
+.jd-view.active {
+  display: block;
+}
+
+.jd-footer {
+  color: #71677f;
+  font-size: 11px;
+  padding: 20px 30px;
+  border-top: 1px solid var(--jd-border);
+}
+
+@media(max-width: 750px) {
+  .jd-sidebar {
+    width: 190px;
+  }
+
+  .jd-main {
+    padding: 20px 14px;
+  }
+
+  .jd-topbar {
+    padding: 0 12px;
+  }
+
+  .jd-search {
+    max-width: 180px;
+  }
+}
+
+@media(max-width: 520px) {
+  .jd-layout {
+    flex-direction: column;
+  }
+
+  .jd-sidebar {
+    width: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--jd-border);
+  }
+
+  .jd-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .jd-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="jd-app">
+
+<header class="jd-topbar">
+  <div class="jd-brand">
+    <div class="jd-brand-mark">C</div>
+    <span>CLD <span style="color:var(--jd-purple)">|</span> Justice Department</span>
+  </div>
+
+  <input
+    class="jd-search"
+    id="globalSearch"
+    type="search"
+    placeholder="Search Justice Department..."
+    oninput="searchEntries()"
+  >
 </header>
 
-<main>
-  <section class="hero">
-    <div class="eyebrow">CLD / JUSTICE DEPARTMENT</div>
-    <h1>Maintaining <span>Integrity.</span><br>Upholding Fair Play.</h1>
-    <p>The official Justice Department portal. Submit reports, request appeals, and access official community databases.</p>
-    <div class="hero-actions">
-      <a class="primary" href="#services">Explore Services ↗</a>
-      <a class="secondary" href="#databases">View Databases</a>
+<div class="jd-layout">
+
+<aside class="jd-sidebar">
+
+  <div class="jd-server">CLD Justice Department</div>
+
+  <div class="jd-group">
+    <div class="jd-group-title">MODERATION</div>
+    <div class="jd-nav">
+      <button class="active" onclick="showView('overview',this)">⌂ Overview</button>
+      <button onclick="showView('strikes',this)">▤ Strike Logs</button>
+      <button onclick="showView('bans',this)">▤ Ban Logs</button>
+      <button onclick="showView('vod',this)">▤ VOD Logs</button>
     </div>
-    <div class="hero-glow"></div>
-  </section>
+  </div>
 
-  <section class="section" id="services">
-    <div class="section-label">JUSTICE SERVICES</div>
-    <h2>How can we help?</h2>
-    <p class="muted">Choose the service that best matches your request.</p>
-
-    <div class="cards">
-      <a class="card" href="#report">
-        <span>01 / REPORTING</span>
-        <h3>Player Reports</h3>
-        <p>Report a player for suspected violations of CLD rules.</p>
-        <b>Submit a Report →</b>
-      </a>
-
-      <a class="card" href="#strike">
-        <span>02 / APPEALS</span>
-        <h3>Strike Appeals</h3>
-        <p>Request a review of an existing disciplinary strike.</p>
-        <b>Appeal a Strike →</b>
-      </a>
-
-      <a class="card" href="#recording">
-        <span>03 / RECORDING POLICY</span>
-        <h3>Recording Policy Appeals</h3>
-        <p>Request a review of a recording policy decision.</p>
-        <b>Submit an Appeal →</b>
-      </a>
-
-      <a class="card" href="#vod">
-        <span>04 / EVIDENCE</span>
-        <h3>VOD Submissions</h3>
-        <p>Submit video evidence for Justice Department review.</p>
-        <b>Submit VOD →</b>
-      </a>
+  <div class="jd-group">
+    <div class="jd-group-title">DATABASE & REPOSITORY</div>
+    <div class="jd-nav">
+      <button onclick="showView('exile',this)">♙ Exile Database</button>
+      <button onclick="showView('cheating',this)">♙ Cheating Database</button>
+      <button onclick="showView('scamming',this)">♙ Scamming Database</button>
     </div>
-  </section>
+  </div>
 
-  <section class="section" id="databases">
-    <div class="section-label">OFFICIAL RECORDS</div>
-    <h2>CLD Databases.</h2>
-    <p class="muted">Access documented records maintained by the Justice Department.</p>
+  <div class="jd-group">
+    <div class="jd-group-title">TICKETS</div>
+    <div class="jd-nav">
+      <button onclick="showView('appeals',this)">▣ Ban Appeals</button>
+      <button onclick="showView('claims',this)">▣ Claim Tickets</button>
+      <button onclick="showView('reports',this)">▣ Reporting Tickets</button>
+    </div>
+  </div>
 
-    <div class="cards">
-      <div class="card">
-        <span>DATABASE / 01</span>
-        <h3>Cheating Database</h3>
-        <p>View verified and documented cheating records.</p>
-        <b>Database coming soon</b>
-      </div>
+  <div class="jd-group">
+    <div class="jd-group-title">STAFF</div>
+    <div class="jd-nav">
+      <button onclick="showView('staff',this)">♙ Staff Portal</button>
+    </div>
+  </div>
 
-      <div class="card">
-        <span>DATABASE / 02</span>
-        <h3>Scamming Database</h3>
-        <p>View reviewed and documented scam reports.</p>
-        <b>Database coming soon</b>
+</aside>
+
+<main class="jd-main">
+
+  <section class="jd-view active" id="overview">
+    <div class="jd-heading">
+      <div>
+        <h1>Justice Department</h1>
+        <p>Welcome to the official CLD Justice Department workspace.</p>
       </div>
     </div>
-  </section>
 
-  <section class="section" id="report">
-    <div class="section-label">SUBMISSIONS</div>
-    <h2>Player Reports.</h2>
-    <p class="muted">Report suspected violations for review by the Justice Department.</p>
-    <a class="primary" href="mailto:">Reporting portal coming soon</a>
-  </section>
+    <div class="jd-feed">
+      <div class="jd-card">
+        <h3>Welcome to CLD Justice.</h3>
+        <p>Manage moderation records, review reports, access official databases, and handle community appeals from one central workspace.</p>
+      </div>
 
-  <section class="section" id="strike">
-    <div class="section-label">DISCIPLINARY REVIEW</div>
-    <h2>Strike Appeals.</h2>
-    <p class="muted">Request a formal review of a disciplinary strike.</p>
-    <a class="primary" href="#services">Appeal portal coming soon</a>
-  </section>
+      <div class="jd-card">
+        <h3>Moderation</h3>
+        <p>Access strike logs, ban records, and VOD-related documentation.</p>
+        <div class="jd-meta">JUSTICE / MODERATION</div>
+      </div>
 
-  <section class="section" id="recording">
-    <div class="section-label">POLICY REVIEW</div>
-    <h2>Recording Policy Appeals.</h2>
-    <p class="muted">Submit a request to review a recording policy decision.</p>
-    <a class="primary" href="#services">Appeal portal coming soon</a>
-  </section>
+      <div class="jd-card">
+        <h3>Databases</h3>
+        <p>Review documented exile, cheating, and scamming records.</p>
+        <div class="jd-meta">JUSTICE / DATABASES</div>
+      </div>
 
-  <section class="section" id="vod">
-    <div class="section-label">VIDEO EVIDENCE</div>
-    <h2>VOD Submissions.</h2>
-    <p class="muted">Provide video evidence for an official Justice Department review.</p>
-    <a class="primary" href="#services">Submission portal coming soon</a>
-  </section>
-
-  <section class="section" id="staff">
-    <div class="section-label">AUTHORIZED PERSONNEL</div>
-    <h2>Justice Staff Portal.</h2>
-    <p class="muted">Restricted access for authorized members of the CLD Justice Department.</p>
-
-    <div class="card">
-      <span>PRIVATE ACCESS</span>
-      <h3>Justice Department Login</h3>
-      <p>Staff authentication and account management will be configured separately.</p>
-      <b>Staff portal coming soon</b>
+      <div class="jd-card">
+        <h3>Tickets & Appeals</h3>
+        <p>Review incoming player reports, ban appeals, and claims.</p>
+        <div class="jd-meta">JUSTICE / SUPPORT</div>
+      </div>
     </div>
   </section>
+
+  <section class="jd-view" id="strikes">
+    <div class="jd-heading">
+      <div><h1>Strike Logs</h1><p>Official disciplinary strike records.</p></div>
+      <button class="jd-button" onclick="newPost()">+ New Post</button>
+    </div>
+    <div class="jd-empty"><h3>No records loaded</h3><p>Strike records will appear here when database integration is connected.</p></div>
+  </section>
+
+  <section class="jd-view" id="bans">
+    <div class="jd-heading">
+      <div><h1>Ban Logs</h1><p>Official CLD ban documentation.</p></div>
+      <button class="jd-button" onclick="newPost()">+ New Post</button>
+    </div>
+    <div class="jd-empty"><h3>No records loaded</h3><p>Ban records will appear here when database integration is connected.</p></div>
+  </section>
+
+  <section class="jd-view" id="vod">
+    <div class="jd-heading">
+      <div><h1>VOD Logs</h1><p>Video evidence and review documentation.</p></div>
+      <button class="jd-button" onclick="newPost()">+ New Post</button>
+    </div>
+    <div class="jd-empty"><h3>No records loaded</h3><p>VOD records will appear here when database integration is connected.</p></div>
+  </section>
+
+  <section class="jd-view" id="exile">
+    <div class="jd-heading">
+      <div><h1>Exile Database</h1><p>Documented CLD exile records.</p></div>
+      <button class="jd-button" onclick="newPost()">+ New Post</button>
+    </div>
+    <div class="jd-empty"><h3>No records loaded</h3><p>Exile database entries will appear here.</p></div>
+  </section>
+
+  <section class="jd-view" id="cheating">
+    <div class="jd-heading">
+      <div><h1>Cheating Database</h1><p>Documented cheating records maintained by CLD.</p></div>
+      <button class="jd-button" onclick="newPost()">+ New Post</button>
+    </div>
+    <div class="jd-empty"><h3>No records loaded</h3><p>Cheating database entries will appear here.</p></div>
+  </section>
+
+  <section class="jd-view" id="scamming">
+    <div class="jd-heading">
+      <div><h1>Scamming Database</h1><p>Documented scamming records maintained by CLD.</p></div>
+      <button class="jd-button" onclick="newPost()">+ New Post</button>
+    </div>
+    <div class="jd-toolbar">
+      <select class="jd-filter" id="sortOrder">
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+      </select>
+      <span style="color:var(--jd-muted);font-size:12px">Official database</span>
+    </div>
+    <div class="jd-empty"><h3>No records loaded</h3><p>Scamming database entries will appear here once connected to the CLD database.</p></div>
+  </section>
+
+  <section class="jd-view" id="appeals">
+    <div class="jd-heading">
+      <div><h1>Ban Appeals</h1><p>Review submitted ban appeal tickets.</p></div>
+    </div>
+    <div class="jd-empty"><h3>No appeals loaded</h3><p>Submitted appeals will appear here.</p></div>
+  </section>
+
+  <section class="jd-view" id="claims">
+    <div class="jd-heading">
+      <div><h1>Claim Tickets</h1><p>Manage claims submitted to the Justice Department.</p></div>
+    </div>
+    <div class="jd-empty"><h3>No claims loaded</h3><p>Submitted claim tickets will appear here.</p></div>
+  </section>
+
+  <section class="jd-view" id="reports">
+    <div class="jd-heading">
+      <div><h1>Reporting Tickets</h1><p>Review reports submitted by CLD members.</p></div>
+    </div>
+    <div class="jd-empty"><h3>No reports loaded</h3><p>Submitted reports will appear here.</p></div>
+  </section>
+
+  <section class="jd-view" id="staff">
+    <div class="jd-heading">
+      <div><h1>Staff Portal</h1><p>Authorized Justice Department personnel.</p></div>
+    </div>
+    <div class="jd-empty">
+      <h3>Staff access</h3>
+      <p>Staff authentication and permission controls will be connected in a later step.</p>
+    </div>
+  </section>
+
 </main>
+</div>
 
-<footer>
-  <a class="logo" href="index.html">CLD<span>.</span></a>
-  <p>Competitive League Division · Justice Department</p>
-  <p>© 2026 CLD. All rights reserved.</p>
+<footer class="jd-footer">
+  CLD · Competitive League Division · Justice Department
 </footer>
+
+</div>
+
+<script>
+function showView(viewId, button) {
+  document.querySelectorAll(".jd-view").forEach(view => {
+    view.classList.remove("active");
+  });
+
+  const selected = document.getElementById(viewId);
+
+  if (selected) {
+    selected.classList.add("active");
+  }
+
+  document.querySelectorAll(".jd-nav button").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  if (button) {
+    button.classList.add("active");
+  }
+
+  document.getElementById("globalSearch").value = "";
+}
+
+function searchEntries() {
+  const query = document.getElementById("globalSearch").value.toLowerCase();
+  const activeView = document.querySelector(".jd-view.active");
+
+  if (!activeView) return;
+
+  activeView.querySelectorAll(".jd-card").forEach(card => {
+    card.style.display = card.innerText.toLowerCase().includes(query)
+      ? ""
+      : "none";
+  });
+}
+
+function newPost() {
+  alert("Post creation will be connected when the CLD database and staff permissions are implemented.");
+}
+</script>
 
 </body>
 </html>
