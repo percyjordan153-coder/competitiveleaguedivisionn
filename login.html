@@ -6,13 +6,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090710">
   <title>Sign In | CLD</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       min-height: 100vh;
+      margin: 0;
       background:
         radial-gradient(ellipse at 50% 20%, rgba(164,119,245,.16), transparent 55%),
         #090710;
@@ -25,18 +31,19 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 35px 20px;
+      padding: 25px 20px;
     }
 
     .login-container {
       width: 100%;
       max-width: 440px;
-      padding: 42px;
+      padding: 32px;
       background: rgba(21,17,32,.88);
       border: 1px solid rgba(164,119,245,.22);
       border-radius: 20px;
-      box-shadow: 0 20px 80px rgba(0,0,0,.4),
-                  0 0 45px rgba(164,119,245,.08);
+      box-shadow:
+        0 20px 80px rgba(0,0,0,.4),
+        0 0 45px rgba(164,119,245,.08);
       backdrop-filter: blur(16px);
     }
 
@@ -45,10 +52,12 @@
       font-size: 34px;
       font-weight: 800;
       letter-spacing: -2px;
-      margin-bottom: 32px;
+      margin-bottom: 20px;
     }
 
-    .login-logo span { color: #a477f5; }
+    .login-logo span {
+      color: #a477f5;
+    }
 
     .login-container h1 {
       font-size: 27px;
@@ -60,20 +69,20 @@
       color: #aaa3b8;
       text-align: center;
       font-size: 14px;
-      margin-bottom: 30px;
+      line-height: 1.6;
+      margin-bottom: 22px;
     }
 
     .field-label {
       display: block;
       font-size: 13px;
       font-weight: 600;
-      margin: 18px 0 9px;
+      margin: 14px 0 9px;
       color: #e5def0;
     }
 
     .login-container input {
       width: 100%;
-      box-sizing: border-box;
       padding: 15px;
       background: #0e0b16;
       color: white;
@@ -90,9 +99,13 @@
       box-shadow: 0 0 0 3px rgba(164,119,245,.12);
     }
 
-    .password-wrap { position: relative; }
+    .password-wrap {
+      position: relative;
+    }
 
-    .password-wrap input { padding-right: 65px; }
+    .password-wrap input {
+      padding-right: 65px;
+    }
 
     .show-password {
       position: absolute;
@@ -109,7 +122,7 @@
 
     .login-container button[type="submit"] {
       width: 100%;
-      margin-top: 26px;
+      margin-top: 20px;
       padding: 15px;
       background: linear-gradient(135deg, #a477f5, #7544c5);
       color: white;
@@ -126,9 +139,15 @@
       box-shadow: 0 8px 25px rgba(164,119,245,.25);
     }
 
+    .login-container button[type="submit"]:disabled {
+      opacity: .7;
+      cursor: wait;
+      transform: none;
+    }
+
     #message {
       min-height: 20px;
-      margin-top: 17px;
+      margin-top: 14px;
       font-size: 13px;
       text-align: center;
       color: #c6aaff;
@@ -138,16 +157,18 @@
       text-align: center;
       color: #aaa3b8;
       font-size: 13px;
-      margin-top: 24px;
+      margin-top: 18px;
     }
 
-    .register-link a, .home-link {
+    .register-link a,
+    .home-link {
       color: #b994ff;
       text-decoration: none;
       font-weight: 600;
     }
 
-    .register-link a:hover, .home-link:hover {
+    .register-link a:hover,
+    .home-link:hover {
       color: white;
     }
 
@@ -155,12 +176,14 @@
       display: block;
       text-align: center;
       font-size: 12px;
-      margin-top: 24px;
+      margin-top: 18px;
       color: #888094;
     }
 
     @media (max-width: 480px) {
-      .login-container { padding: 30px 23px; }
+      .login-container {
+        padding: 28px 22px;
+      }
     }
   </style>
 </head>
@@ -172,10 +195,14 @@
       <div class="login-logo">CLD<span>.</span></div>
 
       <h1>Welcome back.</h1>
-      <p class="login-subtitle">Sign in to your Competitive League Division account.</p>
+
+      <p class="login-subtitle">
+        Sign in to your Competitive League Division account.
+      </p>
 
       <form id="loginForm">
         <label class="field-label" for="username">Username</label>
+
         <input
           id="username"
           name="username"
@@ -185,6 +212,7 @@
         >
 
         <label class="field-label" for="password">Password</label>
+
         <div class="password-wrap">
           <input
             id="password"
@@ -194,7 +222,10 @@
             autocomplete="current-password"
             required
           >
-          <button class="show-password" type="button" id="togglePassword">Show</button>
+
+          <button class="show-password" type="button" id="togglePassword">
+            Show
+          </button>
         </div>
 
         <button type="submit" id="loginButton">Sign In</button>
@@ -203,7 +234,8 @@
       <p id="message" role="status" aria-live="polite"></p>
 
       <p class="register-link">
-        Don't have an account? <a href="register.html">Create one</a>
+        Don't have an account?
+        <a href="register.html">Create one</a>
       </p>
 
       <a class="home-link" href="index.html">← Return to CLD</a>
