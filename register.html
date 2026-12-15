@@ -4,67 +4,296 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090710">
   <title>Create Account | CLD</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+
   <style>
-    .register-container {
-      max-width: 420px;
-      margin: 80px auto;
-      padding: 32px;
-      background: #151515;
-      border: 1px solid #303030;
-      border-radius: 14px;
+    * {
+      box-sizing: border-box;
     }
-    .register-container h1 { margin-bottom: 8px; }
-    .register-container p { color: #aaa; }
-    .register-container input {
-      display: block;
-      width: 100%;
-      padding: 13px;
-      margin: 14px 0;
-      background: #222;
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 50% 20%, rgba(164,119,245,.16), transparent 55%),
+        #090710;
+      font-family: 'Inter', sans-serif;
       color: white;
-      border: 1px solid #444;
-      border-radius: 7px;
     }
-    .register-container button {
+
+    .register-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 25px 20px;
+    }
+
+    .register-container {
       width: 100%;
-      padding: 13px;
-      background: #a71919;
+      max-width: 440px;
+      padding: 32px;
+      background: rgba(21,17,32,.88);
+      border: 1px solid rgba(164,119,245,.22);
+      border-radius: 20px;
+      box-shadow:
+        0 20px 80px rgba(0,0,0,.4),
+        0 0 45px rgba(164,119,245,.08);
+      backdrop-filter: blur(16px);
+    }
+
+    .register-logo {
+      text-align: center;
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -2px;
+      margin-bottom: 20px;
+    }
+
+    .register-logo span {
+      color: #a477f5;
+    }
+
+    .register-container h1 {
+      font-size: 26px;
+      margin: 0 0 9px;
+      text-align: center;
+    }
+
+    .register-subtitle {
+      color: #aaa3b8;
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 14px 0 9px;
+      color: #e5def0;
+    }
+
+    .register-container input {
+      width: 100%;
+      padding: 15px;
+      background: #0e0b16;
+      color: white;
+      border: 1px solid #30283e;
+      border-radius: 10px;
+      outline: none;
+      font: inherit;
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    .register-container input:focus {
+      border-color: #a477f5;
+      box-shadow: 0 0 0 3px rgba(164,119,245,.12);
+    }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .password-wrap input {
+      padding-right: 65px;
+    }
+
+    .show-password {
+      position: absolute;
+      right: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: 0;
+      color: #b9a6d8;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .password-note {
+      color: #827991;
+      font-size: 11px;
+      margin-top: 8px;
+    }
+
+    .register-container button[type="submit"] {
+      width: 100%;
+      margin-top: 20px;
+      padding: 15px;
+      background: linear-gradient(135deg, #a477f5, #7544c5);
       color: white;
       border: 0;
-      border-radius: 7px;
+      border-radius: 10px;
       cursor: pointer;
-      font-weight: bold;
+      font-size: 14px;
+      font-weight: 700;
+      transition: .2s;
     }
-    #message { margin-top: 16px; }
+
+    .register-container button[type="submit"]:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(164,119,245,.25);
+    }
+
+    .register-container button[type="submit"]:disabled {
+      opacity: .7;
+      cursor: wait;
+      transform: none;
+    }
+
+    #message {
+      min-height: 20px;
+      margin-top: 14px;
+      font-size: 13px;
+      text-align: center;
+      color: #c6aaff;
+    }
+
+    .login-link {
+      text-align: center;
+      color: #aaa3b8;
+      font-size: 13px;
+      margin-top: 18px;
+    }
+
+    .login-link a,
+    .home-link {
+      color: #b994ff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .login-link a:hover,
+    .home-link:hover {
+      color: white;
+    }
+
+    .home-link {
+      display: block;
+      text-align: center;
+      font-size: 12px;
+      margin-top: 18px;
+      color: #888094;
+    }
+
+    @media (max-width: 480px) {
+      .register-container {
+        padding: 28px 22px;
+      }
+    }
   </style>
 </head>
+
 <body>
-  <main class="register-container">
-    <h1>Create your CLD account</h1>
-    <p>Join the Competitive League Division.</p>
+  <main class="register-page">
+    <section class="register-container">
 
-    <form id="registerForm">
-      <input id="username" placeholder="Username" minlength="3"
-        maxlength="20" required autocomplete="username">
+      <div class="register-logo">CLD<span>.</span></div>
 
-      <input id="password" type="password" placeholder="Password"
-        minlength="12" maxlength="128" required autocomplete="new-password">
+      <h1>Create your account.</h1>
 
-      <input id="confirmPassword" type="password"
-        placeholder="Confirm password" required autocomplete="new-password">
+      <p class="register-subtitle">
+        Join the Competitive League Division.
+      </p>
 
-      <button type="submit">Create Account</button>
-    </form>
+      <form id="registerForm">
 
-    <p id="message" role="status"></p>
-    <p><a href="index.html">Return to CLD home</a></p>
+        <label class="field-label" for="username">Username</label>
+
+        <input
+          id="username"
+          name="username"
+          placeholder="Choose a username"
+          minlength="3"
+          maxlength="20"
+          autocomplete="username"
+          required
+        >
+
+        <label class="field-label" for="password">Password</label>
+
+        <div class="password-wrap">
+          <input
+            id="password"
+            name="password"
+            type="password"
+            placeholder="Create a password"
+            minlength="12"
+            maxlength="128"
+            autocomplete="new-password"
+            required
+          >
+
+          <button class="show-password" type="button" id="togglePassword">
+            Show
+          </button>
+        </div>
+
+        <p class="password-note">Password must be at least 12 characters.</p>
+
+        <label class="field-label" for="confirmPassword">Confirm Password</label>
+
+        <div class="password-wrap">
+          <input
+            id="confirmPassword"
+            name="confirmPassword"
+            type="password"
+            placeholder="Enter your password again"
+            autocomplete="new-password"
+            required
+          >
+
+          <button class="show-password" type="button" id="toggleConfirmPassword">
+            Show
+          </button>
+        </div>
+
+        <button type="submit" id="registerButton">
+          Create Account
+        </button>
+
+      </form>
+
+      <p id="message" role="status" aria-live="polite"></p>
+
+      <p class="login-link">
+        Already have an account?
+        <a href="login.html">Sign in</a>
+      </p>
+
+      <a class="home-link" href="index.html">← Return to CLD</a>
+
+    </section>
   </main>
 
   <script>
     const form = document.getElementById("registerForm");
     const message = document.getElementById("message");
+    const registerButton = document.getElementById("registerButton");
+
+    function setupPasswordToggle(inputId, buttonId) {
+      const input = document.getElementById(inputId);
+      const button = document.getElementById(buttonId);
+
+      button.addEventListener("click", () => {
+        const isHidden = input.type === "password";
+        input.type = isHidden ? "text" : "password";
+        button.textContent = isHidden ? "Hide" : "Show";
+      });
+    }
+
+    setupPasswordToggle("password", "togglePassword");
+    setupPasswordToggle("confirmPassword", "toggleConfirmPassword");
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -73,24 +302,50 @@
       const password = document.getElementById("password").value;
       const confirmPassword = document.getElementById("confirmPassword").value;
 
+      if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
+        message.textContent = "Username must be 3–20 characters and use only letters, numbers, or underscores.";
+        return;
+      }
+
+      if (password.length < 12 || password.length > 128) {
+        message.textContent = "Password must be between 12 and 128 characters.";
+        return;
+      }
+
       if (password !== confirmPassword) {
         message.textContent = "Passwords do not match.";
         return;
       }
 
-      message.textContent = "Creating account...";
+      message.textContent = "Creating your account...";
+      registerButton.disabled = true;
+      registerButton.textContent = "Creating Account...";
 
       try {
         const response = await fetch("/api/register", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json"
+          },
           body: JSON.stringify({ username, password })
         });
 
         const result = await response.json();
-        message.textContent = result.message || result.error || "Something went wrong.";
+
+        if (!response.ok) {
+          message.textContent = result.error || "Registration failed.";
+          return;
+        }
+
+        message.textContent = "Account created! You can now sign in.";
+
+        form.reset();
+
       } catch {
         message.textContent = "Unable to connect. Please try again.";
+      } finally {
+        registerButton.disabled = false;
+        registerButton.textContent = "Create Account";
       }
     });
   </script>
