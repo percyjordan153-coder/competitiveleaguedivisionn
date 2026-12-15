@@ -1,8 +1,13 @@
 
 const ITERATIONS = 310000;
+const encoder = new TextEncoder();
 
 function toBase64(bytes) {
-  return btoa(String.fromCharCode(...bytes));
+  let binary = "";
+  for (const byte of bytes) {
+    binary += String.fromCharCode(byte);
+  }
+  return btoa(binary);
 }
 
 function fromBase64(value) {
@@ -10,65 +15,77 @@ function fromBase64(value) {
 }
 
 async function derive(password, salt) {
-  const passwordBytes = new TextEncoder().encode(password);
-  const saltBytes = new Uint8Array(salt);
+  try {
+    const passwordKey = await crypto.subtle.importKey(
+      "raw",
+      encoder.encode(password),
+      { name: "PBKDF2" },
+      false,
+      ["deriveBits"]
+    );
 
-  const key = await crypto.subtle.importKey(
-    "raw",
-    passwordBytes,
-    "PBKDF2",
-    false,
-    ["deriveBits"]
-  );
+    const derivedBits = await crypto.subtle.deriveBits(
+      {
+        name: "PBKDF2",
+        salt: salt,
+        iterations: ITERATIONS,
+        hash: "SHA-256"
+      },
+      passwordKey,
+      256
+    );
 
-  const result = await crypto.subtle.deriveBits(
-    {
-      name: "PBKDF2",
-      salt: saltBytes,
-      iterations: ITERATIONS,
-      hash: { name: "SHA-256" }
-    },
-    key,
-    256
-  );
-
-  return new Uint8Array(result);
+    return new Uint8Array(derivedBits);
+  } catch (error) {
+    console.error("PBKDF2 DERIVE FAILED:", error.name, error.message);
+    throw error;
+  }
 }
 
 export async function hashPassword(password) {
+  if (typeof password !== "string" || password.length < 8) {
+    throw new Error("Password must contain at least 8 characters.");
+  }
+
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const hash = await derive(password, salt);
 
-  return `pbkdf2$${ITERATIONS}$${toBase64(salt)}$${toBase64(hash)}`;
+  return [
+    "pbkdf2",
+    ITERATIONS,
+    toBase64(salt),
+    toBase64(hash)
+  ].join("$");
 }
 
 export async function verifyPassword(password, stored) {
   try {
-    const [algorithm, iterations, salt, expected] = stored.split("$");
+    const parts = stored.split("$");
 
-    if (
-      algorithm !== "pbkdf2" ||
-      Number(iterations) !== ITERATIONS ||
-      !salt ||
-      !expected
-    ) {
+    if (parts.length !== 4 || parts[0] !== "pbkdf2") {
       return false;
     }
 
-    const actual = await derive(password, fromBase64(salt));
-    const target = fromBase64(expected);
+    const iterations = Number(parts[1]);
 
-    if (actual.length !== target.length) return false;
+    if (iterations !== ITERATIONS) return false;
+
+    const salt = fromBase64(parts[2]);
+    const expected = fromBase64(parts[3]);
+
+    const actual = await derive(password, salt);
+
+    if (actual.length !== expected.length) return false;
 
     let difference = 0;
 
     for (let i = 0; i < actual.length; i++) {
-      difference |= actual[i] ^ target[i];
+      difference |= actual[i] ^ expected[i];
     }
 
     return difference === 0;
   } catch (error) {
-    console.error("PASSWORD VERIFY ERROR:", error);
+    console.error("PASSWORD VERIFY FAILED:", error);
     return false;
   }
 }
