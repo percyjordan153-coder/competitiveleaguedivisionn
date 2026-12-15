@@ -97,49 +97,72 @@ export default {
     }
 
     // ACCOUNT REGISTRATION
-    if (url.pathname === "/api/register" && request.method === "POST") {
-      try {
-        if (!env.DB) throw new Error("Database binding is missing.");
+   
+if (url.pathname === "/api/register" && request.method === "POST") {
+  try {
+    if (!env.DB) throw new Error("Database binding is missing.");
 
-        const { username, password } = await request.json();
+    const { username, password } = await request.json();
 
-        if (
-          typeof username !== "string" ||
-          !/^[a-zA-Z0-9_]{3,20}$/.test(username) ||
-          typeof password !== "string" ||
-          password.length < 12 ||
-          password.length > 128
-        ) {
-          return json({
-            error: "Username must be 3–20 characters and password must be 12–128 characters."
-          }, 400);
-        }
-
-        const existing = await env.DB.prepare(
-          "SELECT id FROM accounts WHERE username = ?"
-        ).bind(username).first();
-
-        if (existing) {
-          return json({ error: "Username is already taken." }, 409);
-        }
-
-        const passwordHash = await hashPassword(password);
-
-        await env.DB.prepare(`
-          INSERT INTO accounts (username, password_hash, role)
-          VALUES (?, ?, 'member')
-        `).bind(username, passwordHash).run();
-
-        return json({
-          success: true,
-          message: "Account created successfully."
-        }, 201);
-
-      } catch (error) {
-        console.error("REGISTRATION ERROR:", error);
-        return json({ error: "Registration failed. Please try again." }, 500);
-      }
+    if (
+      typeof username !== "string" ||
+      !/^[a-zA-Z0-9_]{3,20}$/.test(username) ||
+      typeof password !== "string" ||
+      password.length < 12 ||
+      password.length > 128
+    ) {
+      return json({
+        error: "Username must be 3–20 characters and password must be 12–128 characters."
+      }, 400);
     }
+
+    const existing = await env.DB.prepare(
+      "SELECT id FROM accounts WHERE username = ?"
+    ).bind(username).first();
+
+    if (existing) {
+      return json({ error: "Username is already taken." }, 409);
+    }
+
+    const passwordHash = await hashPassword(password);
+
+    const result = await env.DB.prepare(`
+      INSERT INTO accounts (username, password_hash, role, status)
+      VALUES (?, ?, 'member', 'active')
+    `).bind(username, passwordHash).run();
+
+    const account = await env.DB.prepare(
+      "SELECT id, username, role FROM accounts WHERE username = ?"
+    ).bind(username).first();
+
+    if (!account) throw new Error("Account creation failed.");
+
+    const token = createToken();
+    const tokenHash = await hashToken(token);
+
+    const expiresAt = new Date(
+      Date.now() + 7 * 24 * 60 * 60 * 1000
+    ).toISOString();
+
+    await env.DB.prepare(`
+      INSERT INTO sessions (account_id, token_hash, expires_at)
+      VALUES (?, ?, ?)
+    `).bind(account.id, tokenHash, expiresAt).run();
+
+    return json({
+      success: true,
+      message: "Account created successfully.",
+      username: account.username,
+      role: account.role
+    }, 201, {
+      "Set-Cookie": `cld_session=${token}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=604800`
+    });
+
+  } catch (error) {
+    console.error("REGISTRATION ERROR:", error);
+    return json({ error: "Registration failed. Please try again." }, 500);
+  }
+}
 
     // ACCOUNT LOGIN
     if (url.pathname === "/api/login" && request.method === "POST") {
