@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | CLD</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .register-container {
+      max-width: 420px;
+      margin: 80px auto;
+      padding: 32px;
+      background: #151515;
+      border: 1px solid #303030;
+      border-radius: 14px;
+    }
+    .register-container h1 { margin-bottom: 8px; }
+    .register-container p { color: #aaa; }
+    .register-container input {
+      display: block;
+      width: 100%;
+      padding: 13px;
+      margin: 14px 0;
+      background: #222;
+      color: white;
+      border: 1px solid #444;
+      border-radius: 7px;
+    }
+    .register-container button {
+      width: 100%;
+      padding: 13px;
+      background: #a71919;
+      color: white;
+      border: 0;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    #message { margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <main class="register-container">
+    <h1>Create your CLD account</h1>
+    <p>Join the Competitive League Division.</p>
+
+    <form id="registerForm">
+      <input id="username" placeholder="Username" minlength="3"
+        maxlength="20" required autocomplete="username">
+
+      <input id="password" type="password" placeholder="Password"
+        minlength="12" maxlength="128" required autocomplete="new-password">
+
+      <input id="confirmPassword" type="password"
+        placeholder="Confirm password" required autocomplete="new-password">
+
+      <button type="submit">Create Account</button>
+    </form>
+
+    <p id="message" role="status"></p>
+    <p><a href="index.html">Return to CLD home</a></p>
+  </main>
+
+  <script>
+    const form = document.getElementById("registerForm");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+
+      if (password !== confirmPassword) {
+        message.textContent = "Passwords do not match.";
+        return;
+      }
+
+      message.textContent = "Creating account...";
+
+      try {
+        const response = await fetch("/api/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password })
+        });
+
+        const result = await response.json();
+        message.textContent = result.message || result.error || "Something went wrong.";
+      } catch {
+        message.textContent = "Unable to connect. Please try again.";
+      }
+    });
+  </script>
+</body>
+</html>
