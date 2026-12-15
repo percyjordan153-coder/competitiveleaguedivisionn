@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cld-website",
+  "compatibility_date": "2026-12-14",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cld-database",
+      "database_id": "REPLACE_WITH_DATABASE_ID"
+    }
+  ]
+}
