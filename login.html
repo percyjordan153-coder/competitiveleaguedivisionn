@@ -79,9 +79,39 @@
       event.preventDefault();
 
       document.getElementById("message").textContent =
-        "Login is not connected yet.";
+        
+<script>
+  document.getElementById("loginForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
 
-    });
-  </script>
+    const message = document.getElementById("message");
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+
+    message.textContent = "Signing in...";
+
+    try {
+      const response = await fetch("/api/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ username, password })
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        message.textContent = result.error || "Login failed.";
+        return;
+      }
+
+      message.textContent = "Welcome back, " + result.username + "!";
+
+    } catch {
+      message.textContent = "Unable to connect. Please try again.";
+    }
+  });
+</script>
 </body>
 </html>
