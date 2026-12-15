@@ -2,7 +2,7 @@
 const ITERATIONS = 310000;
 
 function toBase64(bytes) {
-  return btoa(String.fromCharCode(...new Uint8Array(bytes)));
+  return btoa(String.fromCharCode(...bytes));
 }
 
 function fromBase64(value) {
@@ -10,12 +10,13 @@ function fromBase64(value) {
 }
 
 async function derive(password, salt) {
-  const encoder = new TextEncoder();
+  const passwordBytes = new TextEncoder().encode(password);
+  const saltBytes = new Uint8Array(salt);
 
   const key = await crypto.subtle.importKey(
     "raw",
-    encoder.encode(password),
-    { name: "PBKDF2" },
+    passwordBytes,
+    "PBKDF2",
     false,
     ["deriveBits"]
   );
@@ -23,9 +24,9 @@ async function derive(password, salt) {
   const result = await crypto.subtle.deriveBits(
     {
       name: "PBKDF2",
-      salt: new Uint8Array(salt),
+      salt: saltBytes,
       iterations: ITERATIONS,
-      hash: "SHA-256"
+      hash: { name: "SHA-256" }
     },
     key,
     256
@@ -57,9 +58,7 @@ export async function verifyPassword(password, stored) {
     const actual = await derive(password, fromBase64(salt));
     const target = fromBase64(expected);
 
-    if (actual.length !== target.length) {
-      return false;
-    }
+    if (actual.length !== target.length) return false;
 
     let difference = 0;
 
@@ -68,8 +67,8 @@ export async function verifyPassword(password, stored) {
     }
 
     return difference === 0;
-
-  } catch {
+  } catch (error) {
+    console.error("PASSWORD VERIFY ERROR:", error);
     return false;
   }
 }
