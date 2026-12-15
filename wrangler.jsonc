@@ -4,8 +4,8 @@
 "main": "worker.js",
   "compatibility_date": "2026-12-14",
   "assets": {
-    "directory": ".",
-    "binding": "ASSETS"
+  "directory": "."
+}
   },
   "d1_databases": [
     {
