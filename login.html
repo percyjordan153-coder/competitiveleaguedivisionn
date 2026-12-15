@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | CLD</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .login-container {
+      max-width: 420px;
+      margin: 80px auto;
+      padding: 32px;
+      background: #151515;
+      border: 1px solid #303030;
+      border-radius: 14px;
+    }
+
+    .login-container h1 { margin-bottom: 8px; }
+    .login-container p { color: #aaa; }
+
+    .login-container input {
+      display: block;
+      width: 100%;
+      padding: 13px;
+      margin: 14px 0;
+      background: #222;
+      color: white;
+      border: 1px solid #444;
+      border-radius: 7px;
+    }
+
+    .login-container button {
+      width: 100%;
+      padding: 13px;
+      background: #a71919;
+      color: white;
+      border: 0;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    #message { margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <main class="login-container">
+    <h1>Welcome back</h1>
+    <p>Sign in to your CLD account.</p>
+
+    <form id="loginForm">
+      <input
+        id="username"
+        placeholder="Username"
+        autocomplete="username"
+        required
+      >
+
+      <input
+        id="password"
+        type="password"
+        placeholder="Password"
+        autocomplete="current-password"
+        required
+      >
+
+      <button type="submit">Sign In</button>
+    </form>
+
+    <p id="message" role="status"></p>
+
+    <p>Don't have an account? <a href="register.html">Register</a></p>
+    <p><a href="index.html">Return to CLD home</a></p>
+  </main>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      document.getElementById("message").textContent =
+        "Login is not connected yet.";
+
+    });
+  </script>
+</body>
+</html>
